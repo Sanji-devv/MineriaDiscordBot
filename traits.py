@@ -514,6 +514,7 @@ class Traits(commands.Cog, name="Traits"):
                 "• `!trait race(<race>) <cat1> <cat2>` — Include a race trait (e.g. `!trait race(elf) combat faith`)\n"
                 "• `!trait random 3` — Draw from 3 distinct random categories\n"
                 "• `!trait <category> all` — List every trait in a category (e.g. `!trait hunter all`)\n"
+                "• `!trait info <category>` — List all traits in a category (e.g. `!trait info social`)\n"
                 "• `!trait` — Open this guide"
             ),
             inline=False
@@ -776,6 +777,14 @@ class Traits(commands.Cog, name="Traits"):
             return
 
         await self._send_all_category_traits(ctx, " ".join(category_tokens))
+
+    @trait.command(name="info")
+    async def trait_info(self, ctx: commands.Context, *, category: Optional[str] = None) -> None:
+        if not category or not category.strip():
+            await ctx.send("Please specify the category to list.\nUsage: `!trait info <category>` (e.g. `!trait info social`)")
+            return
+
+        await self._send_all_category_traits(ctx, category.strip())
 
     @trait.command(name="reroll", aliases=["rr"])
     async def reroll(self, ctx: commands.Context, *args: str) -> None:

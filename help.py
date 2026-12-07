@@ -105,6 +105,7 @@ class HelpCog(commands.Cog, name="Help"):
                 "\u2022 `!trait hunter nature animal` \u2014 Draw from chosen categories\n"
                 "\u2022 `!trait random 3` \u2014 Draw 3 from random distinct categories\n"
                 "\u2022 `!trait <category> all` \u2014 Browse every trait in a category\n"
+                "\u2022 `!trait info <category>` \u2014 List all traits in a category (e.g. `!trait info social`)\n"
                 "*\u2192 Details: `!m trait` or `/help trait`*"
             ),
             inline=False,
@@ -243,6 +244,7 @@ class HelpCog(commands.Cog, name="Help"):
                 "\u2022 `!trait reroll <1/2/3>` \u2014 Reroll specific slot within 24 hours\n"
                 "\u2022 `!trait reroll <category>` \u2014 Reroll specific category in-place\n"
                 "\u2022 `!trait reroll all` \u2014 Reroll all 3 active traits\n"
+                "\u2022 `!trait info <category>` \u2014 List all traits in a category (e.g. `!trait info social`)\n"
                 "\u00a0\u00a0*For the full trait system deep-dive: `!m trait`*"
             ),
             inline=False,
